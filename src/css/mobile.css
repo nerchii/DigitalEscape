@@ -1,48 +1,192 @@
 body, html {
     background-image: url(https://i.postimg.cc/HL4cmFRB/1-min.png);
     background-attachment: fixed;
-    background-size: contain;
+    background-size: cover;
+    background-position: center;
     font-family: 'LobsterFugu', serif;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100dvh;
+    height: 100dvh;
     margin: 0;
     overflow: hidden;
-    background-position: center;
-    color:#414141 ;
+    color: #414141;
 }
 
-footer{
+footer {
     text-align: center;
 }
-h1 {
+
+h1, h2 {
     font-family: 'Retroma Vibes', sans-serif;
     text-align: center;
-    align-content: end;
+    margin: 10px 0;
 }
+
 ul {
     list-style-type: none;
-    margin: 0px;
-    padding: 0px;
-
+    margin: 0;
+    padding: 0;
 }
+
 li {
     display: inline;
     padding: 10px;
 }
 
 p {
-    display: inline-flex;
-    text-align: justify;
-    padding: 15px;
+    text-align: center;
+    padding: 6px 10px;
+    margin: 8px 0;
     font-size: 18px;
 }
 
-.dashed{
-    border: 1px dashed black;
+a {
+    color: #7a2e4d;
+    font-weight: bold;
 }
-.toggleBtn{
+
+.dashed {
+    border: none;
+    border-top: 2px dashed #414141;
+    margin: 12px 0;
+}
+
+.container {
+    position: relative;
+    width: min(94vw, 460px, calc(94dvh * 2126 / 3483));
+    aspect-ratio: 2126 / 3483;
+    margin: 0 auto;
+    background-image: url("https://i.postimg.cc/C1WG57Cb/Mobile-min.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 5% 5% 6% 14%;
+}
+
+.ncont {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 1;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.ncont::-webkit-scrollbar {
+    display: none;
+}
+
+.con {
+    padding: 10px;
+    text-align: center;
+    word-wrap: break-word;
+}
+
+.con img {
+    max-width: 100%;
+}
+
+.mobile-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.mobile-nav a {
+    display: inline-block;
+    padding: 4px 10px;
+    border: 1px dashed #414141;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 16px;
+    background-color: rgba(255, 255, 255, 0.55);
+}
+
+.bunny {
+    position: fixed;
+    bottom: -2%;
+    left: -2%;
+    z-index: 2;
+    width: min(28vw, 130px);
+    height: auto;
+    transform: rotate(-4deg);
+    pointer-events: none;
+    image-rendering: optimizeSpeed;
+}
+
+/* Gallery grid for mobile_drawings.html */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.gallery-grid img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 2px dashed #414141;
+    border-radius: 4px;
+    box-sizing: border-box;
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Lightbox modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-content {
+    max-width: 92vw;
+    max-height: 78dvh;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+#caption {
+    margin-top: 10px;
+    text-align: center;
+    color: #f1f1f1;
+    font-size: 20px;
+    font-family: 'LobsterFugu', serif;
+}
+
+.close {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    color: #f1f1f1;
+    font-size: 38px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.toggleBtn {
     background-image: url("https://i.postimg.cc/hGdx7nkt/b2-v2.png");
     background-size: 100% auto;
     background-repeat: no-repeat;
@@ -62,71 +206,27 @@ p {
     transition: transform 0.2s ease;
 }
 
-
-
-/*phone*/
-@media (max-width: 600px) {
-    .container {
-        position: absolute;
-        width: 95%;
-        height: 100%;
-        margin: 0 auto;
-        background-image: url("https://i.postimg.cc/C1WG57Cb/Mobile-min.png");
-        background-position: center;
-        background-repeat: no-repeat;
-        background-size: contain;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-start;
-    }
-
-    .ncont {
-        position: relative;
-        width: 95%;
-        height: 66%;
-        overflow-y: auto;
-        margin-top: 35%;
-        z-index: 1;
-        scrollbar-width: none;
-    }
-
-    .con {
-        padding: 15px;
-        text-align: center;
-    }
-    .bunny {
-        position: absolute;
-        bottom: -10%;
-        left: 0;
-        z-index: 2;
-        width: 30%;
-        transform: rotate(-4deg);
-        image-rendering: optimizeSpeed;
-    }
-
-}
 @media (min-width: 980px) {
-    body{
+    body {
         font-size: x-large;
     }
-
 }
-
-
 
 @font-face {
     font-family: 'AppleNewIslandRegular';
     src: url('../assets/fonts/apple-new-island-font/AppleNewIslandRegular-5yXpj.ttf') format('truetype');
 }
+
 @font-face {
     font-family: 'CreamySugar';
     src: url('../assets/fonts/creamy-sugar-font/CreamySugar-gxnGR.ttf') format('truetype');
 }
+
 @font-face {
     font-family: 'LobsterFugu';
     src: url('../assets/fonts/lobster-fugu-font/LobsterFuguRegular-JpaJ7.ttf') format('truetype');
 }
+
 @font-face {
     font-family: 'Retroma Vibes';
     src: url('../assets/fonts/Retroma Vibes.ttf') format('truetype');

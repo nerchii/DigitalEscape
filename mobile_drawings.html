@@ -21,7 +21,7 @@
 <img class="bunny" src="src/assets/site_assets/Bunny_v3.png" alt="bunni" style="margin-bottom: 133px">
 <! -- ... -->
 
-<! -- main cont -->
+<!-- main cont -->
 <div class="container">
   <div class="ncont">
     <div class="con">
@@ -32,13 +32,6 @@
 
         <br>
         <hr class="dashed">
-        <p>Sorry ab the grid, looks rly bad heh</p> <br>
-
-      {% for group in site.data.photos.groups %}
-        {% for photo in group.photos %}
-          <img width="30%" src="{{ photo.image }}"{% if photo.alt and photo.alt != "" %} alt="{{ photo.alt | escape }}"{% endif %}>
-        {% endfor %}
-      {% endfor %}
     </div>
   </div>
 </div>
