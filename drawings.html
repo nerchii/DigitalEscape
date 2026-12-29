@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -60,38 +62,20 @@
         <div class="row">
             <img width="100%" alt="" src="https://i.postimg.cc/TYKW5hnc/976193d0.gif"/>
             <div class="column">
-                <img class="myImages" src="https://i.postimg.cc/wvbp80F3/marzia1.png">
-                <img class="myImages" src="https://i.postimg.cc/zvqQVWBK/paul-dano-1.jpg">
-                <img class="myImages" src="src/assets/art/digital/IMG_1133.JPEG">
-                <img class="myImages" src="https://i.postimg.cc/zXXMNn41/reanimator.jpg">
-                <img class="myImages" src="src/assets/art/digital/1.jpg">
-                <img class="myImages" src="src/assets/art/digital/3.jpg">
-                <img class="myImages" src="src/assets/art/digital/IMG_1134.JPEG">
-                <img class="myImages" src="https://i.postimg.cc/W4rY8Sq0/112.png">
-                <img class="myImages" src="https://i.postimg.cc/7LTdcwdG/nygma.jpg">
-                <img class="myImages" src="https://i.postimg.cc/gj4TRJX5/pattinson.jpg">
-                <img class="myImages" src="https://i.postimg.cc/pTf7Wk2P/paul-dano-3.jpg">
-                <img class="myImages" src="https://i.postimg.cc/QNqPv64b/paul-dano-4.jpg">
-                <img class="myImages" src="https://i.postimg.cc/W48VS2kG/fsh.png">
-                <img class="myImages" src="https://i.postimg.cc/2yX8LNzR/bathroom7-Original.jpg">
-                <img class="myImages" src="https://i.postimg.cc/Wz2rsP1G/meat.gif">
-
+                {% for item in site.data.drawings.items %}
+                    {% assign mod = forloop.index0 | modulo: 2 %}
+                    {% if mod == 0 %}
+                        <img class="myImages" src="{{ item.image }}"{% if item.alt and item.alt != "" %} alt="{{ item.alt | escape }}"{% endif %}>
+                    {% endif %}
+                {% endfor %}
             </div>
             <div class="column">
-                <img class="myImages" src="https://i.postimg.cc/QtJ4Gtbt/paul-dano-2.jpg">
-                <img class="myImages" src="https://i.postimg.cc/g09NxRtj/cameron.jpg">
-                <img class="myImages" src="https://i.postimg.cc/dVhxkJqH/riddler2.jpg">
-                <img class="myImages" src="src/assets/art/digital/2.jpg">
-                <img class="myImages" src="src/assets/art/traditional/IMG_1124.JPEG">
-                <img class="myImages" src="src/assets/art/gifs/Bunni.gif">
-                <img class="myImages" src="https://i.postimg.cc/15Cd38ZV/riddler.jpg">
-                <img class="myImages" src="https://i.postimg.cc/qRTb5n2S/rob-pattinson.png">
-                <img class="myImages" src="https://i.postimg.cc/wMxW6pfk/spiderman.jpg">
-                <img class="myImages" src="https://i.postimg.cc/dVZ5QnBg/as.jpg">
-                <img class="myImages" src="src/assets/art/graff/IMG_1167-min.JPG">
-                <img class="myImages" src="https://i.postimg.cc/xCd24WvW/robinn.png">
-                <img class="myImages" src="https://i.postimg.cc/q7408tzB/robin4.png">
-                <img class="myImages" src="https://i.postimg.cc/3xGJNqVV/IMG-3191.avif">
+                {% for item in site.data.drawings.items %}
+                    {% assign mod = forloop.index0 | modulo: 2 %}
+                    {% if mod == 1 %}
+                        <img class="myImages" src="{{ item.image }}"{% if item.alt and item.alt != "" %} alt="{{ item.alt | escape }}"{% endif %}>
+                    {% endif %}
+                {% endfor %}
             </div>
             <img width="100%" alt="" src="https://i.postimg.cc/TYKW5hnc/976193d0.gif"/>
         </div>

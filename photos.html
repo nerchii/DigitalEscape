@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,195 +58,33 @@
         <! -- photo groups -->
         <h3>This will be my online photo diary, posts probably won't be in chronological order.</h3>
         <! -- section -->
-        <section class="photo-group" >
-            <h3>Bonn 25.8. - 29.8.2025.</h3>
-            <hr class="dashed">
+        {% for group in site.data.photos.groups %}
+        <section class="photo-group">
+            <h3>{{ group.title }}</h3>
+            {% if forloop.first %}<hr class="dashed">{% endif %}
             <div class="row">
                 <div class="column">
-                    <img class="myImages" src="https://i.postimg.cc/6qBM6669/3862-F616-9495-4-CB1-A1-FA-FB168-AA7376-D.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/RhGXWrqw/IMG-4834.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/3JJtPwb1/IMG-4860.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/1RKWCFM4/IMG-4871.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/rwDQwPTt/IMG-4878.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/pTzSX1DB/IMG-4957.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/rs9Y50Z0/IMG-4960.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/WzVHD68c/IMG-4973.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/7Lpc4yT6/IMG-4978.jpg">
+                    {% for photo in group.photos %}
+                        {% assign mod = forloop.index0 | modulo: 2 %}
+                        {% if mod == 0 %}
+                            <img class="myImages" src="{{ photo.image }}"{% if photo.alt and photo.alt != "" %} alt="{{ photo.alt | escape }}"{% endif %}>
+                        {% endif %}
+                    {% endfor %}
                 </div>
+                {% if group.photos.size > 1 %}
                 <div class="column">
-                    <img class="myImages" src="https://i.postimg.cc/BZ5zrkZS/IMG-5019.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/g27tyPsD/IMG-5047.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/L6NbXPZG/IMG-5050.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/NM6Nw2cJ/IMG-5052.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/rwsYtp1s/IMG-5078.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/zfRt0PP1/IMG-5082.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/qRVmYX96/IMG-5093.jpg">
+                    {% for photo in group.photos %}
+                        {% assign mod = forloop.index0 | modulo: 2 %}
+                        {% if mod == 1 %}
+                            <img class="myImages" src="{{ photo.image }}"{% if photo.alt and photo.alt != "" %} alt="{{ photo.alt | escape }}"{% endif %}>
+                        {% endif %}
+                    {% endfor %}
                 </div>
+                {% endif %}
             </div>
             <hr class="dashed">
         </section>
-        <! -- ... -->
-
-        <! -- section -->
-        <section class="photo-group" >
-            <h3>9. Oct 2025.</h3>
-            <div class="row">
-                <div class="column">
-                    <img class="myImages" src="https://i.postimg.cc/7Y4kyT3z/IMG-5843-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/RVmBzn7f/IMG-5864-min.jpg">
-                </div>
-                <div class="column">
-                    <img class="myImages" src="https://i.postimg.cc/jqPb9h7c/IMG-58-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/xjM27PzG/IMG-583-min.jpg">
-                </div>
-            </div>
-        </section>
-        <! -- ... -->
-
-        <! -- section -->
-        <section class="photo-group" >
-            <h3>Random photo dump summer 2025.</h3>
-            <div class="row">
-                <div class="column">
-                    <img class="myImages" src="https://i.postimg.cc/tJz17GpX/IMG-0334.gif">
-                    <img class="myImages" src="https://i.postimg.cc/FHCvDkP6/IMG-4709.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/R0bLVfGP/A5-CDFE15-3-D99-4-CF2-AE59-D504115-ABDD9.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/C13Cbg3k/c7c91920-1570-4b90-b87f-2a28ef3d9f0a.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/1zT95VwF/DSC01213.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/QNcXhttB/IMG-0965.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/gkDmLT3m/IMG-0977.jpg">
-
-                </div>
-                <div class="column">
-                    <img class="myImages" src="https://i.postimg.cc/pThY9T6P/7a54d71f-1082-4c8a-8261-ee71c482aee8.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/Bb2Tgz3y/IMG-3214.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/44cQsYc5/e1a8fc9e-6f1d-4eb2-aacf-88390ea0001b.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/Znz46kfK/IMG-0829.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/7YDq6kGK/IMG-0968.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/rwwc1N9W/IMG-0999.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/KzMmKcDH/IMG-4292.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/sxPycn8P/IMG-4253.jpg">
-                </div>
-            </div>
-        </section>
-        <! -- ... -->
-
-        <! -- section -->
-        <section class="photo-group" >
-            <hr class="dashed">
-            <h3>24. - 28. Feb 2024</h3>
-            <div class="row">
-                <div class="column">
-                    <img class="myImages" src="https://i.postimg.cc/y63V4gh1/IMG-9332-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/5NvNvYj7/807bb85d-211b-4ed8-8a01-6faa0975b005-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/y8y1QMm0/IMG-0400-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/j5mtntTY/IMG-0423-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/bv6z81FJ/IMG-9298-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/yN6VwLjt/IMG-9314-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/Y0Fk1Z2G/IMG-9321-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/BQWJqSNx/IMG-9322-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/yYFsxMr2/IMG-9328-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/L8p4V91H/088c7b06-2505-4084-ba63-7dad1f64bed5-min.jpg">
-                </div>
-                <div class="column">
-                    <img class="myImages" src="https://i.postimg.cc/Z5HmFrmc/IMG-9340-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/cJ5NP0rt/IMG-9333-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/MGGSsvK8/IMG-9343-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/26bfDMZc/IMG-9392-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/sXkCDmPV/IMG-9482-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/wxNdbKH3/IMG-9592-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/prKb9jkK/IMG-9595-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/9FtHCGDh/IMG-9881-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/t4qQTY6V/IMG-9901-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/Sxg0zkL1/IMG-9903-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/cJzVXhbQ/IMG-9918-min.jpg">
-                </div>
-            </div>
-            <hr class="dashed">
-        </section>
-        <! -- ... -->
-
-        <! -- section -->
-        <section class="photo-group" >
-            <h3>5. May 2024</h3>
-            <div class="row">
-                <div class="column">
-                    <img class="myImages" src="https://i.postimg.cc/R0mj8qS0/IMG-0098-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/sDkFYwb7/IMG-0690-min.jpg">
-                </div>
-                <div class="column">
-                    <img class="myImages" src="https://i.postimg.cc/mgCv87Gq/IMG-0593-min.jpg">
-                </div>
-            </div>
-            <hr class="dashed">
-        </section>
-        <! -- ... -->
-
-        <! -- section -->
-        <section class="photo-group" >
-            <h3>26. Dec 2024</h3>
-            <div class="row">
-                <div class="column">
-                    <img class="myImages" src="https://i.postimg.cc/0jJCCdJH/IMG-0420-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/cHzmY56n/IMG-0418-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/6TJfb2r6/IMG-0427-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/nVj8Wy4N/IMG-0430-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/wxCKYwFM/IMG-0431-min.jpg">
-
-                </div>
-                <div class="column">
-                    <img class="myImages" src="https://i.postimg.cc/Jz89GtfW/IMG-0433-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/NjxZTBt2/IMG-0439-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/4dj0Z36q/IMG-0440-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/qMyPJ2ZL/IMG-0432-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/W42XPkQh/8ee4dee2-789e-406c-ade4-ab331fdc800c-min.jpg">
-                    <img class="myImages" src="https://i.postimg.cc/KYJQcY2Q/e7fc0f72-00a4-4ffc-84af-754f71b67941-min.jpg">
-                </div>
-            </div>
-            <hr class="dashed">
-        </section>
-        <! -- ... -->
-
-        <! -- section -->
-        <section class="photo-group" >
-            <h3>20. March 2025</h3>
-            <div class="row">
-                <div class="column">
-                    <img class="myImages" src="https://i.postimg.cc/pTRPFkBf/IMG-0404.jpg">
-                </div>
-            </div>
-            <hr class="dashed">
-        </section>
-        <! -- ... -->
-
-        <! -- section -->
-        <section class="photo-group" >
-            <h3>10. May 2025</h3>
-            <div class="row">
-                <div class="column">
-                    <img class="myImages" src="https://i.postimg.cc/VN7ds5Fr/IMG-2782.jpg">
-                </div>
-                <div class="column">
-                    <img class="myImages" src="https://i.postimg.cc/rmKzDchh/IMG-2786.jpg">
-                </div>
-            </div>
-            <hr class="dashed">
-        </section>
-        <! -- ... -->
-
-        <! -- section -->
-        <section class="photo-group" >
-            <h3>8. June 2025</h3>
-            <div class="row">
-                <div class="column">
-                    <img class="myImages" alt="Cake my friends made me for my bday :,)" src="https://i.postimg.cc/SxvrXQd5/IMG-3089.jpg">
-                </div>
-                <div class="column">
-                    <img class="myImages" alt="Dope ass ThinkCentre I got" src="https://i.postimg.cc/Tw8J9kZJ/IMG-3087.jpg">
-                </div>
-            </div>
-            <hr class="dashed">
-        </section>
+        {% endfor %}
         <! -- ... -->
     </div>
 
